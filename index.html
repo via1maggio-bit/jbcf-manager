@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>JBCF遠征マネージャー</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JBCF遠征">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" type="image/png" href="./icon.png">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="manifest" href="./manifest.json">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 20px; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    background: linear-gradient(145deg, #0f172a, #1e3a5f); color: #0f172a;
+  }
+  .card {
+    width: 100%; max-width: 380px; background: #fff; border-radius: 22px; padding: 28px 22px;
+    text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.35);
+  }
+  .icon {
+    width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 20px rgba(15,23,42,.25);
+    margin-bottom: 14px;
+  }
+  h1 { font-size: 18px; margin: 0 0 6px; }
+  p { font-size: 12px; color: #64748b; margin: 0 0 18px; line-height: 1.5; }
+  .btn {
+    display: block; width: 100%; padding: 14px; border-radius: 12px; text-decoration: none;
+    background: #2563eb; color: #fff; font-weight: 800; font-size: 15px; margin-bottom: 14px;
+  }
+  .btn:active { opacity: .8; }
+  .guide {
+    text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+    padding: 12px; font-size: 12px; color: #334155; line-height: 1.6;
+  }
+  .guide strong { color: #0f172a; }
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="icon" src="./icon.png" alt="JBCF遠征">
+  <h1>JBCF balba / Club Onepeace<br>遠征マネージャー</h1>
+  <p>下のボタンからアプリを開いてください。<br>ホーム画面に追加すると、このアイコンからワンタップで起動できます。</p>
+  <a id="launchBtn" class="btn" href="https://script.google.com/macros/s/AKfycbwozeDK1H5s_e7o_lsrW8F9UZzA9mpiamSQgSjXxgTgtIowg97-d6Z3AqC4O_nHOhkpPA/exec">🚀 アプリを開く</a>
+  <div class="guide">
+    <strong>📱 ホーム画面への追加方法（初回のみ）</strong><br>
+    ・<strong>iPhone (Safari)</strong>：画面下の共有（□に↑）→「ホーム画面に追加」<br>
+    ・<strong>Android (Chrome)</strong>：右上の「︙」→「ホーム画面に追加」
+  </div>
+</div>
+<script>
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbwozeDK1H5s_e7o_lsrW8F9UZzA9mpiamSQgSjXxgTgtIowg97-d6Z3AqC4O_nHOhkpPA/exec";
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone) {
+    window.location.replace(GAS_URL);
+  }
+</script>
+</body>
+</html>
